@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<div class="ap-app">
+    <div th:replace="~{fragments/layout :: header('')}"></div>
+    <section class="ap-section">
+        <div class="ap-page-header">
+            <h1 class="ap-title">UPS, ALGO SALIO MAL</h1>
+            <p class="ap-subtitle" th:text="${error} ?: 'Hubo un problema procesando la solicitud'"></p>
+        </div>
+        <div class="ap-empty">
+            <a th:href="@{/inicio}" class="ap-btn-primary">Volver al inicio</a>
+        </div>
+    </section>
+</div>
+</body>
+</html>

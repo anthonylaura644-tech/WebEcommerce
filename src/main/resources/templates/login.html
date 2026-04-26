@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Iniciar sesión')}"></head>
+<body>
+<div class="ap-app ap-app--login">
+    <main class="ap-login">
+        <div class="ap-login__card">
+            <div class="ap-login__brand">
+                <img class="ap-brand__logo" th:src="@{/img/image-6.png}" alt="Logo ALL PROCESS">
+                <span class="ap-brand__title">ALL PROCESS S.A.C.</span>
+            </div>
+            <h1 class="ap-login__title">Iniciar sesión</h1>
+            <p class="ap-login__subtitle">Accede a tu cuenta para gestionar pedidos</p>
+
+            <p th:if="${error}" class="ap-error" th:text="${error}"></p>
+
+            <form method="post" th:action="@{/login}" class="ap-login__form">
+                <label>
+                    <span>Usuario</span>
+                    <input type="text" name="username" required class="ap-input" placeholder="usuario">
+                </label>
+                <label>
+                    <span>Contraseña</span>
+                    <input type="password" name="password" required class="ap-input" placeholder="********">
+                </label>
+                <button type="submit" class="ap-btn-primary">Entrar</button>
+            </form>
+            <div class="ap-login__hint">
+                <strong>Credenciales demo:</strong>
+                <ul>
+                    <li>admin / admin123</li>
+                    <li>trabajador / trab123</li>
+                    <li>adrian / cli123</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
