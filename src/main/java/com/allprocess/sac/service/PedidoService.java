@@ -22,6 +22,11 @@ public class PedidoService {
         return pedidoRepository.findAllByOrderByFechaDescIdDesc();
     }
 
+    public List<Pedido> listarPorCliente(Long clienteId) {
+        if (clienteId == null) return List.of();
+        return pedidoRepository.findByClienteIdOrderByFechaDescIdDesc(clienteId);
+    }
+
     public List<Pedido> buscar(String q, EstadoPedido estado) {
         String query = (q == null || q.isBlank()) ? null : q.trim();
         return pedidoRepository.buscar(query, estado);
@@ -50,5 +55,10 @@ public class PedidoService {
 
     public long contarPorEstado(EstadoPedido estado) {
         return pedidoRepository.findByEstadoOrderByFechaDescIdDesc(estado).size();
+    }
+
+    public String generarNumeroOrden() {
+        long count = pedidoRepository.count() + 1;
+        return String.format("ORD-2026-%03d", count);
     }
 }

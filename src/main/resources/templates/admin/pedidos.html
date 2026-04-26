@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pedidos')}"></head>
+<body>
+<div class="ap-app">
+    <div th:replace="~{fragments/layout :: header(${seccionActiva})}"></div>
+
+    <section class="ap-section">
+        <div class="ap-page-header">
+            <h1 class="ap-title">GESTIÓN DE PEDIDOS</h1>
+            <p class="ap-subtitle">Administra el ciclo de vida de los pedidos</p>
+        </div>
+
+        <div th:replace="~{fragments/layout :: flash}"></div>
+
+        <div class="ap-toolbar">
+            <form method="get" th:action="@{/admin/pedidos}" class="ap-filters">
+                <div class="ap-input-wrapper">
+                    <input class="ap-input" type="text" name="q" th:value="${q}" placeholder="🔍 Buscar por N° orden o cliente....">
+                </div>
+                <select name="estado" class="ap-select" onchange="this.form.submit()">
+                    <option value="todos" th:selected="${estadoFiltro == 'todos'}">Todos los estados</option>
+                    <option th:each="e : ${estados}" th:value="${e.etiqueta}" th:text="${e.etiqueta}" th:selected="${estadoFiltro == e.etiqueta}"></option>
+                </select>
+                <button type="submit" class="ap-btn-buscar">Buscar</button>
+            </form>
+            <a th:href="@{/admin/pedidos/nuevo}" class="ap-btn-primary">+ Nuevo pedido</a>
+        </div>
+
+        <div class="ap-table-card">
+            <table class="ap-table">
+                <thead><tr><th>N° ORDEN</th><th>FECHA</th><th>CLIENTE</th><th>PRODUCTOS</th><th>TOTAL</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${pedidos}">
+                    <td class="ap-cell--orden" th:text="${p.numeroOrden}">ORD</td>
+                    <td th:text="${#temporals.format(p.fecha, 'dd/MM/yyyy')}">--</td>
+                    <td th:text="${p.cliente.nombre}">Cliente</td>
+                    <td th:text="${p.resumenProductos}">Productos</td>
+                    <td class="ap-cell--total" th:text="'S/ ' + ${#numbers.formatDecimal(p.total, 1, 'POINT', 2, 'POINT')}">S/ 0.00</td>
+                    <td><span class="ap-badge" th:classappend="'ap-badge--' + ${p.estado.color}" th:text="${p.estado.badge}">Estado</span></td>
+                    <td>
+                        <div class="ap-row-actions">
+                            <form th:action="@{|/admin/pedidos/${p.id}/estado|}" method="post" class="ap-inline-form">
+                                <select name="estado" class="ap-select ap-select--sm" onchange="this.form.submit()">
+                                    <option th:each="e : ${estados}" th:value="${e.etiqueta}" th:text="${e.etiqueta}" th:selected="${p.estado == e}"></option>
+                                </select>
+                            </form>
+                            <form th:action="@{|/admin/pedidos/${p.id}/eliminar|}" method="post" class="ap-inline-form" onsubmit="return confirm('¿Eliminar pedido?');">
+                                <button type="submit" class="ap-btn-danger ap-btn-danger--sm">Eliminar</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(pedidos)}"><td colspan="7" class="ap-empty">Sin pedidos.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
+</body>
+</html>

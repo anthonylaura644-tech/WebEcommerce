@@ -19,6 +19,8 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
     List<Pedido> findByEstadoOrderByFechaDescIdDesc(EstadoPedido estado);
 
+    List<Pedido> findByClienteIdOrderByFechaDescIdDesc(Long clienteId);
+
     @Query("""
             SELECT p FROM Pedido p
             WHERE (:estado IS NULL OR p.estado = :estado)

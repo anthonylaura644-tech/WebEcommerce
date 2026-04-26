@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cliente')}"></head>
+<body>
+<div class="ap-app">
+    <div th:replace="~{fragments/layout :: header(${seccionActiva})}"></div>
+
+    <section class="ap-section">
+        <div class="ap-page-header">
+            <h1 class="ap-title" th:text="${cliente.id != null} ? 'EDITAR CLIENTE' : 'NUEVO CLIENTE'">CLIENTE</h1>
+            <p class="ap-subtitle">Completa los datos del cliente</p>
+        </div>
+
+        <form th:action="@{/admin/clientes/guardar}" method="post" th:object="${cliente}" class="ap-form-card">
+            <input type="hidden" th:field="*{id}">
+            <div class="ap-form-grid">
+                <label class="ap-field"><span>Nombre / razón social *</span><input class="ap-input" type="text" th:field="*{nombre}" required></label>
+                <label class="ap-field"><span>Email</span><input class="ap-input" type="email" th:field="*{email}"></label>
+                <label class="ap-field"><span>Teléfono</span><input class="ap-input" type="text" th:field="*{telefono}"></label>
+                <label class="ap-field"><span>RUC</span><input class="ap-input" type="text" th:field="*{ruc}"></label>
+                <label class="ap-field ap-field--full"><span>Dirección</span><input class="ap-input" type="text" th:field="*{direccion}"></label>
+            </div>
+            <div class="ap-cta-row">
+                <a th:href="@{/admin/clientes}" class="ap-btn-secondary">← Cancelar</a>
+                <button type="submit" class="ap-btn-primary">Guardar</button>
+            </div>
+        </form>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
+</body>
+</html>

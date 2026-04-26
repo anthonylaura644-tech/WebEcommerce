@@ -19,58 +19,56 @@ public class DataSeeder {
                                   PedidoRepository pedidoRepo,
                                   UsuarioRepository usuarioRepo) {
         return args -> {
-            if (usuarioRepo.count() == 0) {
-                usuarioRepo.saveAll(List.of(
-                        new Usuario("admin", "admin123", "Administrador General", RolUsuario.ADMIN),
-                        new Usuario("trabajador", "trab123", "Trabajador", RolUsuario.TRABAJADOR),
-                        new Usuario("adrian", "cli123", "Adrian Cliente", RolUsuario.CLIENTE)
-                ));
-            }
+            Cliente adrian, maria, carlos;
 
             if (clienteRepo.count() == 0) {
-                clienteRepo.saveAll(List.of(
-                        new Cliente("Adrian Cliente", "adrian@correo.com", "987654321",
-                                "Av. Industrial 123, Lima", "20512345678"),
-                        new Cliente("Maria Lopez", "maria@correo.com", "912345678",
-                                "Jr. Las Flores 456, Arequipa", "20587654321"),
-                        new Cliente("Carlos Ramirez", "carlos@correo.com", "955667788",
-                                "Calle Comercio 789, Trujillo", "20511223344")
-                ));
+                adrian = clienteRepo.save(new Cliente("Adrian Cliente", "adrian@correo.com", "987654321",
+                        "Av. Industrial 123, Lima", "20512345678"));
+                maria = clienteRepo.save(new Cliente("Maria Lopez", "maria@correo.com", "912345678",
+                        "Jr. Las Flores 456, Arequipa", "20587654321"));
+                carlos = clienteRepo.save(new Cliente("Carlos Ramirez", "carlos@correo.com", "955667788",
+                        "Calle Comercio 789, Trujillo", "20511223344"));
+            } else {
+                List<Cliente> all = clienteRepo.findAll();
+                adrian = all.get(0);
+                maria = all.size() > 1 ? all.get(1) : adrian;
+                carlos = all.size() > 2 ? all.get(2) : adrian;
+            }
+
+            if (usuarioRepo.count() == 0) {
+                Usuario admin = new Usuario("admin", "admin123", "Administrador General",
+                        "admin@allprocess.com", "999000111", RolUsuario.ADMIN, null);
+                Usuario trab = new Usuario("trabajador", "trab123", "Juan Trabajador",
+                        "trabajador@allprocess.com", "988000222", RolUsuario.TRABAJADOR, null);
+                Usuario cli = new Usuario("adrian", "cli123", "Adrian Cliente",
+                        "adrian@correo.com", "987654321", RolUsuario.CLIENTE, adrian.getId());
+                usuarioRepo.saveAll(List.of(admin, trab, cli));
             }
 
             if (productoRepo.count() == 0) {
                 productoRepo.saveAll(List.of(
                         new Producto("PRD-001", "Panel HMI 7\"",
                                 "Pantalla tactil HMI de 7 pulgadas para automatizacion industrial.",
-                                "Automatizacion", new BigDecimal("1299.50"), 12,
-                                "/img/producto-hmi.png"),
+                                "Automatizacion", new BigDecimal("1299.50"), 12, "/img/producto-hmi.png"),
                         new Producto("PRD-002", "PLC S7-300",
                                 "Controlador logico programable Siemens S7-300, modular.",
-                                "Automatizacion", new BigDecimal("847.75"), 8,
-                                "/img/producto-plc.png"),
+                                "Automatizacion", new BigDecimal("847.75"), 8, "/img/producto-plc.png"),
                         new Producto("PRD-003", "Variador de Frecuencia 5HP",
                                 "Variador de frecuencia para motor trifasico 5HP.",
-                                "Energia", new BigDecimal("1450.00"), 5,
-                                "/img/producto-variador.png"),
+                                "Energia", new BigDecimal("1450.00"), 5, "/img/producto-variador.png"),
                         new Producto("PRD-004", "Sensor Inductivo M18",
                                 "Sensor inductivo M18, distancia 8mm, NPN NA.",
-                                "Sensores", new BigDecimal("78.90"), 60,
-                                "/img/producto-sensor.png"),
+                                "Sensores", new BigDecimal("78.90"), 60, "/img/producto-sensor.png"),
                         new Producto("PRD-005", "Contactor 3P 25A",
                                 "Contactor tripolar 25A bobina 220V AC.",
-                                "Energia", new BigDecimal("145.00"), 30,
-                                "/img/producto-contactor.png"),
+                                "Energia", new BigDecimal("145.00"), 30, "/img/producto-contactor.png"),
                         new Producto("PRD-006", "Rele Termico 9-13A",
                                 "Rele termico de proteccion 9-13A.",
-                                "Energia", new BigDecimal("98.50"), 22,
-                                "/img/producto-rele.png")
+                                "Energia", new BigDecimal("98.50"), 22, "/img/producto-rele.png")
                 ));
             }
 
             if (pedidoRepo.count() == 0) {
-                Cliente adrian = clienteRepo.findAll().get(0);
-                Cliente maria = clienteRepo.findAll().size() > 1 ? clienteRepo.findAll().get(1) : adrian;
-                Cliente carlos = clienteRepo.findAll().size() > 2 ? clienteRepo.findAll().get(2) : adrian;
                 Producto hmi = productoRepo.findByCodigo("PRD-001").orElseThrow();
                 Producto plc = productoRepo.findByCodigo("PRD-002").orElseThrow();
                 Producto sensor = productoRepo.findByCodigo("PRD-004").orElseThrow();

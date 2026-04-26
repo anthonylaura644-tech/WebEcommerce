@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Clientes')}"></head>
+<body>
+<div class="ap-app">
+    <div th:replace="~{fragments/layout :: header(${seccionActiva})}"></div>
+
+    <section class="ap-section">
+        <div class="ap-page-header">
+            <h1 class="ap-title">GESTIÓN DE CLIENTES</h1>
+            <p class="ap-subtitle">Administra los clientes del sistema</p>
+        </div>
+
+        <div th:replace="~{fragments/layout :: flash}"></div>
+
+        <div class="ap-toolbar">
+            <form method="get" th:action="@{/admin/clientes}" class="ap-filters">
+                <div class="ap-input-wrapper">
+                    <input class="ap-input" type="text" name="q" th:value="${q}" placeholder="🔍 Buscar cliente....">
+                </div>
+                <button type="submit" class="ap-btn-buscar">Buscar</button>
+            </form>
+            <a th:href="@{/admin/clientes/nuevo}" class="ap-btn-primary">+ Nuevo cliente</a>
+        </div>
+
+        <div class="ap-table-card">
+            <table class="ap-table">
+                <thead><tr><th>NOMBRE</th><th>EMAIL</th><th>TELÉFONO</th><th>RUC</th><th>DIRECCIÓN</th><th>ACCIONES</th></tr></thead>
+                <tbody>
+                <tr th:each="c : ${clientes}">
+                    <td th:text="${c.nombre}">Nombre</td>
+                    <td th:text="${c.email}">Email</td>
+                    <td th:text="${c.telefono}">Teléfono</td>
+                    <td th:text="${c.ruc}">RUC</td>
+                    <td th:text="${c.direccion}">Dirección</td>
+                    <td>
+                        <div class="ap-row-actions">
+                            <a th:href="@{|/admin/clientes/${c.id}/editar|}" class="ap-btn-secondary ap-btn-mini">Editar</a>
+                            <form th:action="@{|/admin/clientes/${c.id}/eliminar|}" method="post" class="ap-inline-form" onsubmit="return confirm('¿Eliminar cliente?');">
+                                <button type="submit" class="ap-btn-danger ap-btn-danger--sm">Eliminar</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(clientes)}"><td colspan="6" class="ap-empty">Sin clientes.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
+</body>
+</html>

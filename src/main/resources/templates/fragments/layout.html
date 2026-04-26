@@ -14,25 +14,48 @@
 
 <header th:fragment="header(seccionActiva)" class="ap-header">
     <div class="ap-header__inner">
-        <div class="ap-brand">
+        <a th:href="@{/}" class="ap-brand">
             <img class="ap-brand__logo" th:src="@{/img/image-6.png}" alt="Logo ALL PROCESS">
             <span class="ap-brand__title">ALL PROCESS S.A.C.</span>
-        </div>
-        <nav class="ap-nav" aria-label="Principal">
-            <ul>
-                <li><a th:href="@{/inicio}"
-                       th:classappend="${seccionActiva == 'inicio'} ? 'is-active' : ''">inicio</a></li>
-                <li><a th:href="@{/pedidos}"
-                       th:classappend="${seccionActiva == 'pedidos'} ? 'is-active' : ''">Gestión de Pedidos</a></li>
-                <li><a th:href="@{/catalogo}"
-                       th:classappend="${seccionActiva == 'catalogo'} ? 'is-active' : ''">Catálogo</a></li>
+        </a>
+        <nav class="ap-nav" aria-label="Principal" th:switch="${rolActual}">
+            <ul th:case="'CLIENTE'">
+                <li><a th:href="@{/cliente/inicio}" th:classappend="${seccionActiva == 'inicio'} ? 'is-active'">Inicio</a></li>
+                <li><a th:href="@{/cliente/catalogo}" th:classappend="${seccionActiva == 'catalogo'} ? 'is-active'">Catálogo</a></li>
+                <li><a th:href="@{/cliente/productos}" th:classappend="${seccionActiva == 'productos'} ? 'is-active'">Productos</a></li>
+                <li><a th:href="@{/cliente/pedidos}" th:classappend="${seccionActiva == 'pedidos'} ? 'is-active'">Mis pedidos</a></li>
+                <li>
+                    <a th:href="@{/cliente/carrito}" th:classappend="${seccionActiva == 'carrito'} ? 'is-active'">
+                        Carrito
+                        <span class="ap-nav__badge" th:if="${carritoCount != null and carritoCount > 0}" th:text="${carritoCount}">0</span>
+                    </a>
+                </li>
+                <li><a th:href="@{/cliente/perfil}" th:classappend="${seccionActiva == 'perfil'} ? 'is-active'">Perfil</a></li>
+            </ul>
+            <ul th:case="'TRABAJADOR'">
+                <li><a th:href="@{/trabajador/dashboard}" th:classappend="${seccionActiva == 'dashboard'} ? 'is-active'">Dashboard</a></li>
+                <li><a th:href="@{/trabajador/pedidos}" th:classappend="${seccionActiva == 'pedidos'} ? 'is-active'">Pedidos</a></li>
+                <li><a th:href="@{/trabajador/clientes}" th:classappend="${seccionActiva == 'clientes'} ? 'is-active'">Clientes</a></li>
+                <li><a th:href="@{/trabajador/stock}" th:classappend="${seccionActiva == 'stock'} ? 'is-active'">Stock</a></li>
+                <li><a th:href="@{/trabajador/reportes}" th:classappend="${seccionActiva == 'reportes'} ? 'is-active'">Reportes</a></li>
+                <li><a th:href="@{/trabajador/perfil}" th:classappend="${seccionActiva == 'perfil'} ? 'is-active'">Perfil</a></li>
+            </ul>
+            <ul th:case="'ADMIN'">
+                <li><a th:href="@{/admin/dashboard}" th:classappend="${seccionActiva == 'dashboard'} ? 'is-active'">Dashboard</a></li>
+                <li><a th:href="@{/admin/pedidos}" th:classappend="${seccionActiva == 'pedidos'} ? 'is-active'">Pedidos</a></li>
+                <li><a th:href="@{/admin/clientes}" th:classappend="${seccionActiva == 'clientes'} ? 'is-active'">Clientes</a></li>
+                <li><a th:href="@{/admin/productos}" th:classappend="${seccionActiva == 'productos'} ? 'is-active'">Productos</a></li>
+                <li><a th:href="@{/admin/stock}" th:classappend="${seccionActiva == 'stock'} ? 'is-active'">Stock</a></li>
+                <li><a th:href="@{/admin/usuarios}" th:classappend="${seccionActiva == 'usuarios'} ? 'is-active'">Usuarios</a></li>
+                <li><a th:href="@{/admin/reportes}" th:classappend="${seccionActiva == 'reportes'} ? 'is-active'">Reportes</a></li>
+                <li><a th:href="@{/admin/perfil}" th:classappend="${seccionActiva == 'perfil'} ? 'is-active'">Perfil</a></li>
             </ul>
         </nav>
         <div class="ap-user">
             <div class="ap-user__card">
                 <span class="ap-user__avatar"></span>
-                <span class="ap-user__name">Trabajador</span>
-                <span class="ap-user__badge">Trabajador</span>
+                <span class="ap-user__name" th:text="${usuarioActual != null} ? ${usuarioActual.nombreCompleto} : 'Invitado'">Usuario</span>
+                <span class="ap-user__badge" th:text="${usuarioActual != null} ? ${usuarioActual.rol.etiqueta} : ''">Rol</span>
             </div>
             <a th:href="@{/logout}" class="ap-btn-salir">Salir</a>
         </div>
@@ -45,6 +68,11 @@
         <span>Sistema de gestión de pedidos · Spring Boot + Thymeleaf</span>
     </div>
 </footer>
+
+<div th:fragment="flash">
+    <div th:if="${mensaje}" class="ap-flash" th:text="${mensaje}"></div>
+    <div th:if="${error}" class="ap-flash ap-flash--error" th:text="${error}"></div>
+</div>
 
 </body>
 </html>

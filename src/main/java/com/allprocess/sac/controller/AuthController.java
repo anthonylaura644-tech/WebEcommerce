@@ -1,7 +1,9 @@
 package com.allprocess.sac.controller;
 
+import com.allprocess.sac.model.RolUsuario;
 import com.allprocess.sac.model.Usuario;
 import com.allprocess.sac.repository.UsuarioRepository;
+import com.allprocess.sac.service.CarritoService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,13 +17,28 @@ import java.util.Optional;
 public class AuthController {
 
     private final UsuarioRepository usuarioRepository;
+    private final CarritoService carritoService;
 
-    public AuthController(UsuarioRepository usuarioRepository) {
+    public AuthController(UsuarioRepository usuarioRepository, CarritoService carritoService) {
         this.usuarioRepository = usuarioRepository;
+        this.carritoService = carritoService;
+    }
+
+    public static String homePorRol(RolUsuario rol) {
+        if (rol == null) return "/login";
+        return switch (rol) {
+            case ADMIN -> "/admin/dashboard";
+            case TRABAJADOR -> "/trabajador/dashboard";
+            case CLIENTE -> "/cliente/inicio";
+        };
     }
 
     @GetMapping("/login")
-    public String login(Model model) {
+    public String login(HttpSession session, Model model) {
+        Object u = session.getAttribute("usuario");
+        if (u instanceof Usuario usuario) {
+            return "redirect:" + homePorRol(usuario.getRol());
+        }
         model.addAttribute("seccionActiva", "login");
         return "login";
     }
@@ -31,18 +48,20 @@ public class AuthController {
                              @RequestParam String password,
                              HttpSession session,
                              Model model) {
-        Optional<Usuario> u = usuarioRepository.findByUsername(username);
+        Optional<Usuario> u = usuarioRepository.findByUsername(username.trim());
         if (u.isPresent() && u.get().getPassword().equals(password)) {
             session.setAttribute("usuario", u.get());
-            return "redirect:/inicio";
+            carritoService.vaciar();
+            return "redirect:" + homePorRol(u.get().getRol());
         }
-        model.addAttribute("error", "Usuario o contrasena incorrectos");
+        model.addAttribute("error", "Usuario o contraseña incorrectos");
         model.addAttribute("seccionActiva", "login");
         return "login";
     }
 
     @GetMapping("/logout")
     public String logout(HttpSession session) {
+        carritoService.vaciar();
         session.invalidate();
         return "redirect:/login";
     }

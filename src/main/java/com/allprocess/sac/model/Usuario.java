@@ -22,9 +22,18 @@ public class Usuario {
     @Column(nullable = false, length = 120)
     private String nombreCompleto;
 
+    @Column(length = 160)
+    private String email;
+
+    @Column(length = 30)
+    private String telefono;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private RolUsuario rol = RolUsuario.TRABAJADOR;
+
+    @Column(name = "cliente_id")
+    private Long clienteId;
 
     public Usuario() {}
 
@@ -33,6 +42,17 @@ public class Usuario {
         this.password = password;
         this.nombreCompleto = nombreCompleto;
         this.rol = rol;
+    }
+
+    public Usuario(String username, String password, String nombreCompleto, String email,
+                   String telefono, RolUsuario rol, Long clienteId) {
+        this.username = username;
+        this.password = password;
+        this.nombreCompleto = nombreCompleto;
+        this.email = email;
+        this.telefono = telefono;
+        this.rol = rol;
+        this.clienteId = clienteId;
     }
 
     public Long getId() { return id; }
@@ -47,6 +67,15 @@ public class Usuario {
     public String getNombreCompleto() { return nombreCompleto; }
     public void setNombreCompleto(String nombreCompleto) { this.nombreCompleto = nombreCompleto; }
 
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
+
     public RolUsuario getRol() { return rol; }
     public void setRol(RolUsuario rol) { this.rol = rol; }
+
+    public Long getClienteId() { return clienteId; }
+    public void setClienteId(Long clienteId) { this.clienteId = clienteId; }
 }

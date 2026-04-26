@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<div class="ap-app">
+    <div th:replace="~{fragments/layout :: header(${seccionActiva})}"></div>
+
+    <section class="ap-section">
+        <div class="ap-page-header">
+            <h1 class="ap-title">BIENVENIDO, <span th:text="${usuarioActual.nombreCompleto}">Cliente</span></h1>
+            <p class="ap-subtitle">Tu portal para explorar productos y revisar tus pedidos</p>
+        </div>
+
+        <div class="ap-stats">
+            <article class="ap-stat ap-stat--violet">
+                <span class="ap-stat__label">Mis pedidos</span>
+                <span class="ap-stat__value" th:text="${totalMisPedidos}">0</span>
+            </article>
+            <article class="ap-stat ap-stat--blue">
+                <span class="ap-stat__label">Productos disponibles</span>
+                <span class="ap-stat__value" th:text="${totalProductos}">0</span>
+            </article>
+            <article class="ap-stat ap-stat--green">
+                <span class="ap-stat__label">Items en carrito</span>
+                <span class="ap-stat__value" th:text="${carritoCount}">0</span>
+            </article>
+        </div>
+
+        <h2 class="ap-section-title">Productos destacados</h2>
+        <div class="ap-cards">
+            <article class="ap-card" th:each="prod : ${destacados}">
+                <div class="ap-card__image"><span class="ap-card__placeholder" th:text="${prod.codigo}">PRD</span></div>
+                <div class="ap-card__body">
+                    <span class="ap-card__category" th:text="${prod.categoria}">Categoría</span>
+                    <h3 class="ap-card__title" th:text="${prod.nombre}">Producto</h3>
+                    <div class="ap-card__footer">
+                        <span class="ap-card__price" th:text="'S/ ' + ${#numbers.formatDecimal(prod.precio, 1, 'POINT', 2, 'POINT')}">S/ 0.00</span>
+                        <a th:href="@{/cliente/catalogo}" class="ap-btn-mini">Ver</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <h2 class="ap-section-title">Mis últimos pedidos</h2>
+        <div class="ap-table-card">
+            <table class="ap-table">
+                <thead>
+                <tr><th>N° ORDEN</th><th>FECHA</th><th>TOTAL</th><th>ESTADO</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${misPedidos}">
+                    <td class="ap-cell--orden" th:text="${p.numeroOrden}">ORD</td>
+                    <td th:text="${#temporals.format(p.fecha, 'dd/MM/yyyy')}">--</td>
+                    <td class="ap-cell--total" th:text="'S/ ' + ${#numbers.formatDecimal(p.total, 1, 'POINT', 2, 'POINT')}">S/ 0.00</td>
+                    <td><span class="ap-badge" th:classappend="'ap-badge--' + ${p.estado.color}" th:text="${p.estado.badge}">Estado</span></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(misPedidos)}">
+                    <td colspan="4" class="ap-empty">Aún no tienes pedidos. ¡Explora el catálogo!</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
+</body>
+</html>

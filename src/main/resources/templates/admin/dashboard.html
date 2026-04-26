@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard Admin')}"></head>
+<body>
+<div class="ap-app">
+    <div th:replace="~{fragments/layout :: header(${seccionActiva})}"></div>
+
+    <section class="ap-section">
+        <div class="ap-page-header">
+            <h1 class="ap-title">PANEL DE ADMINISTRACIÓN</h1>
+            <p class="ap-subtitle">Visión global del sistema</p>
+        </div>
+
+        <div class="ap-stats">
+            <article class="ap-stat ap-stat--violet"><span class="ap-stat__label">Total pedidos</span><span class="ap-stat__value" th:text="${totalPedidos}">0</span></article>
+            <article class="ap-stat ap-stat--yellow"><span class="ap-stat__label">Pendientes</span><span class="ap-stat__value" th:text="${pendientes}">0</span></article>
+            <article class="ap-stat ap-stat--blue"><span class="ap-stat__label">En camino</span><span class="ap-stat__value" th:text="${enCamino}">0</span></article>
+            <article class="ap-stat ap-stat--green"><span class="ap-stat__label">Entregados</span><span class="ap-stat__value" th:text="${entregados}">0</span></article>
+            <article class="ap-stat ap-stat--violet"><span class="ap-stat__label">Productos</span><span class="ap-stat__value" th:text="${totalProductos}">0</span></article>
+            <article class="ap-stat ap-stat--blue"><span class="ap-stat__label">Clientes</span><span class="ap-stat__value" th:text="${totalClientes}">0</span></article>
+            <article class="ap-stat ap-stat--green"><span class="ap-stat__label">Usuarios</span><span class="ap-stat__value" th:text="${totalUsuarios}">0</span></article>
+        </div>
+
+        <h2 class="ap-section-title">Últimos pedidos</h2>
+        <div class="ap-table-card">
+            <table class="ap-table">
+                <thead><tr><th>N° ORDEN</th><th>FECHA</th><th>CLIENTE</th><th>TOTAL</th><th>ESTADO</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${ultimosPedidos}">
+                    <td class="ap-cell--orden" th:text="${p.numeroOrden}">ORD</td>
+                    <td th:text="${#temporals.format(p.fecha, 'dd/MM/yyyy')}">--</td>
+                    <td th:text="${p.cliente.nombre}">Cliente</td>
+                    <td class="ap-cell--total" th:text="'S/ ' + ${#numbers.formatDecimal(p.total, 1, 'POINT', 2, 'POINT')}">S/ 0.00</td>
+                    <td><span class="ap-badge" th:classappend="'ap-badge--' + ${p.estado.color}" th:text="${p.estado.badge}">Estado</span></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(ultimosPedidos)}"><td colspan="5" class="ap-empty">Sin pedidos.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
+</body>
+</html>

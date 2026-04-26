@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mi perfil')}"></head>
+<body>
+<div class="ap-app">
+    <div th:replace="~{fragments/layout :: header(${seccionActiva})}"></div>
+
+    <section class="ap-section">
+        <div class="ap-page-header">
+            <h1 class="ap-title">MI PERFIL</h1>
+            <p class="ap-subtitle">Datos del administrador</p>
+        </div>
+
+        <div class="ap-profile">
+            <div class="ap-profile__card">
+                <div class="ap-profile__avatar"></div>
+                <h2 class="ap-profile__name" th:text="${usuario.nombreCompleto}">Nombre</h2>
+                <span class="ap-profile__role" th:text="${usuario.rol.etiqueta}">Rol</span>
+            </div>
+            <div class="ap-profile__details">
+                <h3 class="ap-section-title">Datos de cuenta</h3>
+                <dl class="ap-defs">
+                    <dt>Usuario</dt><dd th:text="${usuario.username}">user</dd>
+                    <dt>Correo</dt><dd th:text="${usuario.email != null} ? ${usuario.email} : '—'">—</dd>
+                    <dt>Teléfono</dt><dd th:text="${usuario.telefono != null} ? ${usuario.telefono} : '—'">—</dd>
+                    <dt>Rol</dt><dd th:text="${usuario.rol.etiqueta}">—</dd>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
+</body>
+</html>

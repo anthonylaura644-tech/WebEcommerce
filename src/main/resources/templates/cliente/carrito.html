@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mi carrito')}"></head>
+<body>
+<div class="ap-app">
+    <div th:replace="~{fragments/layout :: header(${seccionActiva})}"></div>
+
+    <section class="ap-section">
+        <div class="ap-page-header">
+            <h1 class="ap-title">MI CARRITO</h1>
+            <p class="ap-subtitle">Revisa los productos antes de generar tu pedido</p>
+        </div>
+
+        <div th:replace="~{fragments/layout :: flash}"></div>
+
+        <div class="ap-table-card" th:if="${not #lists.isEmpty(items)}">
+            <table class="ap-table">
+                <thead>
+                <tr><th>CÓDIGO</th><th>PRODUCTO</th><th>PRECIO</th><th>CANTIDAD</th><th>SUBTOTAL</th><th>ACCIÓN</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="it : ${items}">
+                    <td class="ap-cell--orden" th:text="${it.codigo}">PRD</td>
+                    <td th:text="${it.nombre}">Producto</td>
+                    <td th:text="'S/ ' + ${#numbers.formatDecimal(it.precioUnitario, 1, 'POINT', 2, 'POINT')}">S/ 0.00</td>
+                    <td>
+                        <form th:action="@{/cliente/carrito/actualizar}" method="post" class="ap-inline-form">
+                            <input type="hidden" name="productoId" th:value="${it.productoId}">
+                            <input type="number" name="cantidad" th:value="${it.cantidad}" min="1" class="ap-input ap-input--qty" onchange="this.form.submit()">
+                        </form>
+                    </td>
+                    <td class="ap-cell--total" th:text="'S/ ' + ${#numbers.formatDecimal(it.subtotal, 1, 'POINT', 2, 'POINT')}">S/ 0.00</td>
+                    <td>
+                        <form th:action="@{/cliente/carrito/quitar}" method="post" class="ap-inline-form">
+                            <input type="hidden" name="productoId" th:value="${it.productoId}">
+                            <button type="submit" class="ap-btn-danger ap-btn-danger--sm">Quitar</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="4" class="ap-cell--total" style="text-align:right;">TOTAL</td>
+                    <td class="ap-cell--total" th:text="'S/ ' + ${#numbers.formatDecimal(total, 1, 'POINT', 2, 'POINT')}">S/ 0.00</td>
+                    <td></td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div th:if="${#lists.isEmpty(items)}" class="ap-empty-card">
+            <p>Tu carrito está vacío.</p>
+            <a th:href="@{/cliente/catalogo}" class="ap-btn-primary">Ir al catálogo</a>
+        </div>
+
+        <form th:if="${not #lists.isEmpty(items)}" th:action="@{/cliente/carrito/checkout}" method="post" class="ap-cta-row">
+            <a th:href="@{/cliente/catalogo}" class="ap-btn-secondary">← Seguir comprando</a>
+            <button type="submit" class="ap-btn-primary">Confirmar pedido</button>
+        </form>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
+</body>
+</html>

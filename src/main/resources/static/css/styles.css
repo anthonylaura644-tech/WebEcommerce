@@ -667,3 +667,272 @@ button { font-family: inherit; cursor: pointer; }
     .ap-input-wrapper { flex: 1 1 100%; }
     .ap-select { width: 100%; }
 }
+
+/* ============================================
+   ROLE-BASED UI - extended styles
+   ============================================ */
+
+/* nav badge for cart count */
+.ap-nav__badge {
+    display: inline-block;
+    margin-left: 6px;
+    background: #7c3aed;
+    color: #fff;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transform: rotate(0.48deg);
+}
+
+/* user role badge */
+.ap-user__badge {
+    background: #ede9fe;
+    color: #6d28d9;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* toolbar (filters + cta on right) */
+.ap-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+.ap-toolbar .ap-filters { margin-bottom: 0; }
+
+/* qty input small */
+.ap-input--qty {
+    width: 84px;
+    text-align: center;
+}
+
+/* card action area */
+.ap-card__action {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 12px;
+}
+
+/* buttons */
+.ap-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #7c3aed;
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(124,58,237,0.3);
+    transition: transform .15s, box-shadow .15s;
+}
+.ap-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(124,58,237,0.45); }
+.ap-btn-primary--sm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
+
+.ap-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #6d28d9;
+    border: 1px solid rgba(124,58,237,0.4);
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background .15s;
+}
+.ap-btn-secondary:hover { background: #ede9fe; }
+
+.ap-btn-mini {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ede9fe;
+    color: #6d28d9;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    text-decoration: none;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.ap-btn-mini:hover { background: #ddd6fe; }
+
+.ap-btn-danger {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .15s;
+}
+.ap-btn-danger:hover { background: #fecaca; }
+.ap-btn-danger--sm { padding: 6px 10px; font-size: 12px; }
+
+/* row actions (table cell) */
+.ap-row-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* empty card (cart vacío) */
+.ap-empty-card {
+    background: #fff;
+    border: 1px dashed rgba(124,58,237,0.4);
+    border-radius: 16px;
+    padding: 48px 24px;
+    text-align: center;
+    color: #6b7280;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+}
+
+/* CTA row at form bottom */
+.ap-cta-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+/* form card */
+.ap-form-card {
+    background: #fff;
+    border: 1px solid rgba(124,58,237,0.18);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 6px 22px rgba(124,58,237,0.08);
+}
+
+.ap-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 22px;
+}
+.ap-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    color: #4b5563;
+    font-size: 13px;
+}
+.ap-field--full { grid-column: 1 / -1; }
+.ap-field input,
+.ap-field select,
+.ap-field textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #1f2937;
+}
+
+@media (max-width: 700px) {
+    .ap-form-grid { grid-template-columns: 1fr; }
+}
+
+/* perfil */
+.ap-profile {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+}
+@media (max-width: 800px) { .ap-profile { grid-template-columns: 1fr; } }
+
+.ap-profile__card {
+    background: #fff;
+    border: 1px solid rgba(124,58,237,0.18);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 6px 22px rgba(124,58,237,0.08);
+}
+.ap-profile__avatar {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: url('/img/avatars---3d-avatar-1.png') center/cover no-repeat,
+                linear-gradient(135deg, #7c3aed, #2563eb);
+    box-shadow: 0 6px 18px rgba(124,58,237,0.25);
+}
+.ap-profile__name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #1f2937;
+    margin-bottom: 6px;
+}
+.ap-profile__role {
+    display: inline-block;
+    background: #ede9fe;
+    color: #6d28d9;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+.ap-profile__details {
+    background: #fff;
+    border: 1px solid rgba(124,58,237,0.18);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 6px 22px rgba(124,58,237,0.08);
+}
+
+.ap-defs {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    row-gap: 12px;
+    column-gap: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+.ap-defs dt { color: #6b7280; font-weight: 600; }
+.ap-defs dd { color: #1f2937; font-weight: 600; }
+
+/* extra badges */
+.ap-badge--gris  { background: #e5e7eb; color: #4b5563; }
+.ap-badge--violeta { background: #ede9fe; color: #6d28d9; }
+
+/* flash error */
+.ap-flash--error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #dc2626;
+}

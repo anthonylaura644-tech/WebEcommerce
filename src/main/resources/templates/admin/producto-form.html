@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Producto')}"></head>
+<body>
+<div class="ap-app">
+    <div th:replace="~{fragments/layout :: header(${seccionActiva})}"></div>
+
+    <section class="ap-section">
+        <div class="ap-page-header">
+            <h1 class="ap-title" th:text="${producto.id != null} ? 'EDITAR PRODUCTO' : 'NUEVO PRODUCTO'">PRODUCTO</h1>
+            <p class="ap-subtitle">Completa los datos del producto</p>
+        </div>
+
+        <form th:action="@{/admin/productos/guardar}" method="post" th:object="${producto}" class="ap-form-card">
+            <input type="hidden" th:field="*{id}">
+            <div class="ap-form-grid">
+                <label class="ap-field"><span>Código *</span><input class="ap-input" type="text" th:field="*{codigo}" required></label>
+                <label class="ap-field"><span>Nombre *</span><input class="ap-input" type="text" th:field="*{nombre}" required></label>
+                <label class="ap-field"><span>Categoría</span><input class="ap-input" type="text" th:field="*{categoria}"></label>
+                <label class="ap-field"><span>Precio (S/) *</span><input class="ap-input" type="number" step="0.01" min="0" th:field="*{precio}" required></label>
+                <label class="ap-field"><span>Stock *</span><input class="ap-input" type="number" min="0" th:field="*{stock}" required></label>
+                <label class="ap-field"><span>URL imagen</span><input class="ap-input" type="text" th:field="*{imagenUrl}"></label>
+                <label class="ap-field ap-field--full"><span>Descripción</span><textarea class="ap-input" rows="3" th:field="*{descripcion}"></textarea></label>
+            </div>
+            <div class="ap-cta-row">
+                <a th:href="@{/admin/productos}" class="ap-btn-secondary">← Cancelar</a>
+                <button type="submit" class="ap-btn-primary">Guardar</button>
+            </div>
+        </form>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
+</body>
+</html>

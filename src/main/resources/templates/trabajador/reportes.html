@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reportes')}"></head>
+<body>
+<div class="ap-app">
+    <div th:replace="~{fragments/layout :: header(${seccionActiva})}"></div>
+
+    <section class="ap-section">
+        <div class="ap-page-header">
+            <h1 class="ap-title">REPORTES</h1>
+            <p class="ap-subtitle">Métricas operativas y de ventas</p>
+        </div>
+
+        <div class="ap-stats">
+            <article class="ap-stat ap-stat--violet"><span class="ap-stat__label">Total pedidos</span><span class="ap-stat__value" th:text="${totalPedidos}">0</span></article>
+            <article class="ap-stat ap-stat--green"><span class="ap-stat__label">Ingresos totales</span><span class="ap-stat__value" th:text="'S/ ' + ${#numbers.formatDecimal(totalIngresos, 1, 'POINT', 2, 'POINT')}">S/ 0.00</span></article>
+            <article class="ap-stat ap-stat--blue"><span class="ap-stat__label">Clientes</span><span class="ap-stat__value" th:text="${totalClientes}">0</span></article>
+            <article class="ap-stat ap-stat--yellow"><span class="ap-stat__label">Productos</span><span class="ap-stat__value" th:text="${totalProductos}">0</span></article>
+        </div>
+
+        <h2 class="ap-section-title">Pedidos por estado</h2>
+        <div class="ap-table-card">
+            <table class="ap-table">
+                <thead><tr><th>ESTADO</th><th>CANTIDAD</th></tr></thead>
+                <tbody>
+                <tr th:each="entry : ${porEstado}"><td th:text="${entry.key}">Estado</td><td th:text="${entry.value}">0</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="ap-section-title">Top productos por stock</h2>
+        <div class="ap-table-card">
+            <table class="ap-table">
+                <thead><tr><th>CÓDIGO</th><th>PRODUCTO</th><th>STOCK</th><th>PRECIO</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${topProductos}">
+                    <td class="ap-cell--orden" th:text="${p.codigo}">PRD</td>
+                    <td th:text="${p.nombre}">Producto</td>
+                    <td th:text="${p.stock}">0</td>
+                    <td th:text="'S/ ' + ${#numbers.formatDecimal(p.precio, 1, 'POINT', 2, 'POINT')}">S/ 0.00</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
+</body>
+</html>

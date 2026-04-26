@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Stock')}"></head>
+<body>
+<div class="ap-app">
+    <div th:replace="~{fragments/layout :: header(${seccionActiva})}"></div>
+
+    <section class="ap-section">
+        <div class="ap-page-header">
+            <h1 class="ap-title">CONTROL DE STOCK</h1>
+            <p class="ap-subtitle">Inventario disponible por producto</p>
+        </div>
+
+        <form method="get" th:action="@{/trabajador/stock}" class="ap-filters">
+            <div class="ap-input-wrapper">
+                <input class="ap-input" type="text" name="q" th:value="${q}" placeholder="🔍 Buscar producto....">
+            </div>
+            <button type="submit" class="ap-btn-buscar">Buscar</button>
+        </form>
+
+        <div class="ap-table-card">
+            <table class="ap-table">
+                <thead><tr><th>CÓDIGO</th><th>NOMBRE</th><th>CATEGORÍA</th><th>PRECIO</th><th>STOCK</th><th>ESTADO</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${productos}">
+                    <td class="ap-cell--orden" th:text="${p.codigo}">PRD</td>
+                    <td th:text="${p.nombre}">Producto</td>
+                    <td th:text="${p.categoria}">Categoría</td>
+                    <td th:text="'S/ ' + ${#numbers.formatDecimal(p.precio, 1, 'POINT', 2, 'POINT')}">S/ 0.00</td>
+                    <td th:text="${p.stock}">0</td>
+                    <td>
+                        <span th:if="${p.stock > 10}" class="ap-badge ap-badge--verde">🟢 Suficiente</span>
+                        <span th:if="${p.stock > 0 and p.stock <= 10}" class="ap-badge ap-badge--amarillo">🟡 Bajo</span>
+                        <span th:if="${p.stock <= 0}" class="ap-badge ap-badge--gris">⚫ Agotado</span>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(productos)}"><td colspan="6" class="ap-empty">Sin productos.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
+</body>
+</html>

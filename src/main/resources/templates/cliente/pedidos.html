@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mis pedidos')}"></head>
+<body>
+<div class="ap-app">
+    <div th:replace="~{fragments/layout :: header(${seccionActiva})}"></div>
+
+    <section class="ap-section">
+        <div class="ap-page-header">
+            <h1 class="ap-title">MIS PEDIDOS</h1>
+            <p class="ap-subtitle">Historial de tus compras</p>
+        </div>
+
+        <div th:replace="~{fragments/layout :: flash}"></div>
+
+        <div class="ap-table-card">
+            <table class="ap-table">
+                <thead>
+                <tr><th>N° ORDEN</th><th>FECHA</th><th>PRODUCTOS</th><th>TOTAL</th><th>ESTADO</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${pedidos}">
+                    <td class="ap-cell--orden" th:text="${p.numeroOrden}">ORD</td>
+                    <td th:text="${#temporals.format(p.fecha, 'dd/MM/yyyy')}">--</td>
+                    <td th:text="${p.resumenProductos}">Productos</td>
+                    <td class="ap-cell--total" th:text="'S/ ' + ${#numbers.formatDecimal(p.total, 1, 'POINT', 2, 'POINT')}">S/ 0.00</td>
+                    <td><span class="ap-badge" th:classappend="'ap-badge--' + ${p.estado.color}" th:text="${p.estado.badge}">Estado</span></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(pedidos)}">
+                    <td colspan="5" class="ap-empty">Aún no tienes pedidos.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</div>
+</body>
+</html>

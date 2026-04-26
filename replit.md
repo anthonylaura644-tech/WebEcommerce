@@ -3,69 +3,72 @@
 Sistema web de gestión de pedidos para ALL PROCESS S.A.C., basado en el diseño de Figma.
 
 ## Stack
+- Java 19 (GraalVM 22.3)
+- Maven
+- Spring Boot 3.2.5 (web, thymeleaf, data-jpa, validation, devtools)
+- H2 in-memory database
+- Servidor en puerto **5000**, address `0.0.0.0`
 
-- **Backend**: Java 17 (GraalVM 22.3) + Spring Boot 3.2.5
-- **Vista**: Thymeleaf
-- **Persistencia**: Spring Data JPA + Base H2 en memoria
-- **Build**: Maven
-- **Puerto**: 5000 (webview de Replit)
+## Workflow
+- `Start application` → `mvn spring-boot:run -q`
+- Acceso: `http://localhost:5000`
 
-## Estructura del proyecto
+## Roles y credenciales demo
+| Rol         | Usuario     | Password   | Home redirect           |
+|-------------|-------------|------------|-------------------------|
+| ADMIN       | admin       | admin123   | `/admin/dashboard`      |
+| TRABAJADOR  | trabajador  | trab123    | `/trabajador/dashboard` |
+| CLIENTE     | adrian      | cli123     | `/cliente/inicio`       |
 
+El interceptor `SecurityInterceptor` enforza el acceso por prefijo de URL:
+- `/admin/**` → solo ADMIN
+- `/trabajador/**` → solo TRABAJADOR
+- `/cliente/**` → solo CLIENTE
+Si alguien sin sesión visita una ruta protegida → redirect a `/login`. Si tiene rol distinto → redirect a su propio home.
+
+## Arquitectura
 ```
-pom.xml
 src/main/java/com/allprocess/sac/
-  AllProcessApplication.java       # punto de entrada Spring Boot
-  config/DataSeeder.java           # datos iniciales (clientes, productos, pedidos, usuarios)
-  controller/                      # controladores MVC
-    HomeController.java            # /, /inicio (dashboard)
-    PedidoController.java          # /pedidos (gestión y cambio de estado)
-    CatalogoController.java        # /catalogo
-    AuthController.java            # /login, /logout
-  model/                           # entidades JPA
-    Cliente, Producto, Pedido, DetallePedido, Usuario,
-    EstadoPedido (enum), RolUsuario (enum)
-  repository/                      # repositorios Spring Data JPA
-  service/                         # lógica de negocio
-src/main/resources/
-  application.properties           # config (puerto, H2, Thymeleaf)
-  templates/                       # vistas Thymeleaf
-    fragments/layout.html          # head, header y footer compartidos
-    inicio.html                    # dashboard de KPIs y últimos pedidos
-    gestion-pedidos.html           # tabla de pedidos con filtros (vista del Figma)
-    catalogo.html                  # grid de productos
-    login.html                     # autenticación
-    error.html
-  static/
-    css/styles.css                 # estilos basados en Figma (colores, tipografías)
-    img/                           # imágenes (logo, avatares)
+├── AllProcessApplication.java
+├── config/
+│   ├── DataSeeder.java          (datos demo: usuarios, clientes, productos, pedidos)
+│   ├── SecurityInterceptor.java (control acceso por rol)
+│   └── WebMvcConfig.java        (interceptor + injecta usuarioActual/rolActual/carritoCount)
+├── controller/
+│   ├── AuthController.java       (/login, /logout, helper homePorRol)
+│   ├── HomeController.java       (/, /inicio → redirect por rol)
+│   ├── cliente/ClienteController.java       (/cliente/*)
+│   ├── trabajador/TrabajadorController.java (/trabajador/*)
+│   └── admin/AdminController.java           (/admin/*)
+├── model/   Usuario, RolUsuario, Cliente, Producto, Pedido, DetallePedido, EstadoPedido, CarritoItem
+├── repository/   ClienteRepository, ProductoRepository, PedidoRepository, DetallePedidoRepository, UsuarioRepository
+└── service/      ClienteService, ProductoService, PedidoService, UsuarioService, CarritoService (@SessionScope)
 ```
 
-## Modelo de dominio
+## Vistas por rol
+**Cliente** (`/cliente/*`): inicio, catálogo, productos, carrito (con add/quitar/checkout), pedidos (mis pedidos), perfil.
+**Trabajador** (`/trabajador/*`): dashboard, pedidos (gestión + nuevo), clientes (lista), stock, reportes, perfil.
+**Admin** (`/admin/*`): todo lo de trabajador + CRUD completo de productos, clientes y usuarios.
 
-- `Cliente` (1—N) `Pedido` (1—N) `DetallePedido` (N—1) `Producto`
-- `Pedido.estado`: `PENDIENTE` / `EN_CAMINO` / `ENTREGADO` / `CANCELADO`
-- `Usuario.rol`: `ADMIN` / `TRABAJADOR` / `CLIENTE`
+Templates Thymeleaf bajo `src/main/resources/templates/{cliente,trabajador,admin}/`. Layout compartido en `templates/fragments/layout.html` con nav role-aware (switch por `${rolActual}`).
 
-## Cómo se ejecuta
+## Carrito de compras
+- `CarritoService` es `@SessionScope` — cada cliente tiene su carrito en sesión.
+- `POST /cliente/carrito/agregar` → agrega producto.
+- `POST /cliente/carrito/checkout` → crea `Pedido` con estado PENDIENTE y vacía el carrito.
 
-El workflow `Start application` corre `mvn spring-boot:run -q` y expone la app en el puerto 5000.
+## Modelo de datos
+- `Usuario.clienteId` enlaza un usuario CLIENTE a un registro `Cliente` (necesario para que sus pedidos y perfil resuelvan).
+- `Pedido` tiene `numeroOrden` único generado por `PedidoService.generarNumeroOrden()` (`ORD-2026-001`...).
 
-La base H2 se crea en memoria al arrancar; los datos demo se siembran con `DataSeeder`.
+## Reglas de Thymeleaf 3.1
+- Evitar `--` dentro de expresiones EL.
+- Para clases condicionales complejas usar `th:if`/`th:unless` en vez de ternarios anidados en `${}`.
+- Los redirects (`return "redirect:..."`) NO deben recibir atributos del modelo en `postHandle` (los añade como query string). El `WebMvcConfig` excluye explícitamente views que empiezan con `redirect:`.
 
-### Credenciales demo
+## Datos seed (DataSeeder)
+3 usuarios (admin/trabajador/adrian), 3 clientes (Adrian, Maria, Carlos), 6 productos (PRD-001…PRD-006), 5 pedidos demo (ORD-2026-001…005).
 
-- `admin` / `admin123` — Administrador
-- `trabajador` / `trab123` — Trabajador
-- `adrian` / `cli123` — Cliente
-
-## Rutas principales
-
-| Ruta | Vista |
-|------|-------|
-| `/inicio` | Dashboard con KPIs |
-| `/pedidos` | Gestión de pedidos (Figma) |
-| `/pedidos/{id}/estado` (POST) | Cambia el estado de un pedido |
-| `/catalogo` | Catálogo de productos |
-| `/login` / `/logout` | Autenticación |
-| `/h2-console` | Consola H2 (solo dev) |
+## Forbidden
+- No tocar `pom.xml` salvo que sea estrictamente necesario.
+- No introducir Spring Security (auth manual con sesión).
